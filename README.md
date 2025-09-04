@@ -36,12 +36,12 @@ from ns3gym import ns3_multiagent_env as ns3env
 This example shows how to create an ns3-gym environment with multiple agents in one Python processes. Similar to the 
 [multiagent-particle-envs](https://github.com/openai/multiagent-particle-envs)
 
-[multi-agent example 1](examples/multigym)
+multi-agent example 1 (examples/multigym)
 
 ### multi-agent example 2
 This example shows how to create an ns3-gym environment with multiple agents and connects them to multiple independent Python processes.
 
-[multi-agent example 2](examples/multi-agent)
+multi-agent example 2 (examples/multi-agent)
 
 ns3-gym
 ============
