@@ -1,39 +1,54 @@
-# ns3-gym-multiagent
+# ns3-gym for multi-agent
 
-#### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+**Deprecated, this is outdated and no longer being updated.**
 
-#### 软件架构
-软件架构说明
+- Possible applicable versions: ns-3.29
 
+MultiEnv is an extension of [ns3-gym](https://github.com/tkn-tub/ns3-gym), so that the nodes in the network can be completely regarded as independent agents, which have their own states, observations, and rewards. 
 
-#### 安装教程
+NOTE: We formalize the network problem as a multi-agent extension Markov decision processes (MDPs) called Partially Observable Markov Games (POMGs).
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+**Why we use a multi-agent environment?**
 
-#### 使用说明
+**Fully-distributed learning:** Algorithms with centralized learning process are not applicable in the real computer network. The centralized learning controller is usually unable to gather collected environment transitions from widely distributed routers once an action is executed somewhere and to update the parameters of each neural network simultaneously caused by the limited bandwidth. [FROM: You, Xinyu, et al. "Toward Packet Routing with Fully-distributed Multi-agent Deep Reinforcement Learning." arXiv preprint arXiv:1905.03494 (2019).]
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+Code Reference: Lowe R, Wu Y, Tamar A, et al. Multi-agent actor-critic for mixed cooperative-competitive environments[C]//Advances in neural information processing systems. 2017: 6379-6390. https://github.com/openai/multiagent-particle-envs
 
-#### 参与贡献
+## How (Python)
+```python
+from ns3gym import ns3_multiagent_env as ns3env
+```
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+## How (ns-3)
+```C++
+///\{ Each agent OpenGym Env 
+  virtual Ptr<OpenGymSpace> GetActionSpace(uint32_t agent_id) = 0;
+  virtual Ptr<OpenGymSpace> GetObservationSpace(uint32_t agent_id) = 0;
+  virtual Ptr<OpenGymDataContainer> GetObservation(uint32_t agent_id) = 0;
+  virtual float GetReward(uint32_t agent_id) = 0;
+  virtual bool GetDone(uint32_t agent_id) = 0;
+  virtual std::string GetInfo(uint32_t agent_id) = 0;
+  virtual bool ExecuteActions(uint32_t agent_id, Ptr<OpenGymDataContainer> action) = 0;
+  ///\}
+```
+## Example 
+### multi-agent example 1
+This example shows how to create an ns3-gym environment with multiple agents in one Python processes. Similar to the 
+[multiagent-particle-envs](https://github.com/openai/multiagent-particle-envs)
 
+[multi-agent example 1](https://github.com/zhangmwg/ns3-gym-multiagent/tree/master/examples/multigym)
 
-#### 特技
+### multi-agent example 2
+This example shows how to create an ns3-gym environment with multiple agents and connects them to multiple independent Python processes.
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+[multi-agent example 2](https://github.com/zhangmwg/ns3-gym-multiagent/tree/master/examples/multi-agent)
+
+ns3-gym
+============
+
+[OpenAI Gym](https://gym.openai.com/) is a toolkit for reinforcement learning (RL) widely used in research. The network simulator [ns-3](https://www.nsnam.org/) is the de-facto standard for academic and industry studies in the areas of networking protocols and communication technologies. [ns3-gym](https://github.com/tkn-tub/ns3-gym) is a framework that integrates both OpenAI Gym and ns-3 in order to encourage usage of RL in networking research.
+
+Installation
+============
+reference: https://github.com/tkn-tub/ns3-gym
+
