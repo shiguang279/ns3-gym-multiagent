@@ -1,6 +1,6 @@
 # ns3-gym for multi-agent
 
-**Deprecated, this is outdated and no longer being updated.**
+## Deprecated, this is outdated and no longer being updated.
 
 - Possible applicable versions: ns-3.29
 
