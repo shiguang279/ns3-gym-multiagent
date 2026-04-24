@@ -1,3 +1,12 @@
+
+# Use the official integrated AI.
+
+ns-allinone-3.47 (ai (v1.45.2): ns3-ai interface for machine learning)
+
+Enable the interaction between ns-3 and popular frameworks using Python, which mean you can train and test your AI algorithms in ns-3 without changing any frameworks you are using now!
+
+https://github.com/DEFIANCE-project/ns3-ai
+
 # ns3-gym for multi-agent
 
 ## Deprecated, this is outdated and no longer being updated.
